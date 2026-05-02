@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社交媒体短视频 - 9:16 竖屏</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif;
+    }
+    .gradient-btn {
+      background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);
+      padding: 25px 60px;
+      border-radius: 50px;
+      color: white;
+      font-size: 32px;
+      font-weight: bold;
+      box-shadow: 0 15px 50px rgba(255, 107, 107, 0.5);
+      cursor: pointer;
+    }
+    .tag {
+      padding: 8px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      color: white;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<!--
+  社交媒体短视频模板
+  尺寸: 1080x1920 (9:16 竖屏)
+  时长: 15 秒
+  用途: 抖音、快手、小红书、Instagram Stories
+-->
+
+<div id="stage"
+     data-composition-id="social-media-post"
+     data-width="1080"
+     data-height="1920">
+
+  <!-- 第 0 层: 渐变背景 -->
+  <div
+    data-start="0"
+    data-duration="15"
+    data-track-index="0"
+    style="position: absolute; inset: 0;
+           background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+  </div>
+
+  <!-- 第 1 层: 装饰光效 -->
+  <div
+    data-start="0"
+    data-duration="15"
+    data-track-index="1"
+    style="position: absolute; top: -50%; left: -50%;
+           width: 200%; height: 200%;
+           background: radial-gradient(circle at 30% 30%, rgba(255, 107, 107, 0.3) 0%, transparent 50%);">
+  </div>
+
+  <!-- 第 2 层: Logo -->
+  <img id="logo" data-start="0.5" data-duration="14" data-track-index="2"
+       src="./assets/logo.png"
+       style="position: absolute; left: 40px; top: 80px; width: 150px; opacity: 0;" />
+
+  <!-- 第 2 层: 产品图 -->
+  <img id="product-img" data-start="2.5" data-duration="10" data-track-index="2"
+       src="./assets/product.png"
+       style="position: absolute; left: 50%; top: 55%;
+              transform: translate(-50%, -50%) rotate(-3deg);
+              width: 650px; border-radius: 30px;
+              box-shadow: 0 30px 80px rgba(0,0,0,0.5); opacity: 0;" />
+
+  <!-- 第 3 层: 主标题 -->
+  <div id="main-title" data-start="1.5" data-duration="4" data-track-index="3"
+       style="position: absolute; left: 50%; top: 28%;
+              transform: translate(-50%, -50%);
+              font-size: 88px; font-weight: 900; color: white;
+              text-align: center; text-shadow: 0 4px 30px rgba(0,0,0,0.5); opacity: 0;">
+    限时特惠
+  </div>
+
+  <!-- 第 3 层: 副标题 -->
+  <div id="sub-title" data-start="2" data-duration="4" data-track-index="3"
+       style="position: absolute; left: 50%; top: 38%;
+              transform: translate(-50%, -50%);
+              font-size: 44px; color: #FFD700; text-align: center; opacity: 0;">
+    全场低至 5 折起
+  </div>
+
+  <!-- 第 4 层: 标签 -->
+  <div id="tags" data-start="3.5" data-duration="8" data-track-index="4"
+       style="position: absolute; left: 50%; top: 85%;
+              transform: translate(-50%, -50%);
+              display: flex; gap: 15px; opacity: 0;">
+    <div class="tag"># 新品上市</div>
+    <div class="tag"># 限时优惠</div>
+  </div>
+
+  <!-- 第 4 层: 价格 -->
+  <div id="price" data-start="4" data-duration="9" data-track-index="5"
+       style="position: absolute; left: 50%; bottom: 240px;
+              transform: translateX(-50%); text-align: center; opacity: 0;">
+    <div style="font-size: 24px; color: rgba(255,255,255,0.7); text-decoration: line-through;">原价 ¥1,999</div>
+    <div style="font-size: 56px; font-weight: 900; color: #FF6B6B;">¥999</div>
+  </div>
+
+  <!-- 第 5 层: CTA 按钮 -->
+  <div id="cta" data-start="5" data-duration="8" data-track-index="5"
+       style="position: absolute; left: 50%; bottom: 120px;
+              transform: translateX(-50%); opacity: 0;">
+    <div class="gradient-btn">立即抢购 →</div>
+  </div>
+
+  <!-- 第 99 层: 背景音乐 -->
+  <audio data-start="0" data-duration="15" data-track-index="99"
+         data-volume="0.4" src="./assets/bgm.mp3"></audio>
+</div>
+
+<script>
+  const tl = gsap.timeline();
+
+  tl.to('#logo', { duration: 0.5, opacity: 1, ease: 'power2.out' })
+    .to('#main-title', { duration: 0.8, opacity: 1, scale: 1, ease: 'back.out(1.7)' }, '-=0.2')
+    .to('#sub-title', { duration: 0.6, opacity: 1, ease: 'power2.out' }, '-=0.4')
+    .to('#product-img', { duration: 0.8, opacity: 1, rotation: 0, ease: 'power2.out' }, '-=0.3')
+    .to('#tags', { duration: 0.5, opacity: 1, ease: 'power2.out' }, '-=0.4')
+    .to('#price', { duration: 0.5, opacity: 1, ease: 'power2.out' }, '-=0.4')
+    .to('#cta', { duration: 0.6, opacity: 1, y: 0, ease: 'bounce.out' });
+
+  // 产品图浮动效果
+  gsap.to('#product-img', { duration: 2, y: -15, repeat: -1, yoyo: true, ease: 'power1.inOut' });
+  // CTA 脉冲效果
+  gsap.to('#cta .gradient-btn', { duration: 1.5, scale: 1.05, repeat: -1, yoyo: true, ease: 'power1.inOut' });
+</script>
+
+</body>
+</html>

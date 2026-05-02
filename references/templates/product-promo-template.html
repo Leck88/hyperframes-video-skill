@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>产品宣传视频 - RTX 4080 SUPER</title>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+    }
+    .spec-box {
+      padding: 12px 25px;
+      background: rgba(0, 255, 65, 0.15);
+      border: 2px solid #00FF41;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .price-tag {
+      background: linear-gradient(135deg, #FFD700, #FFA500);
+      color: #000;
+      font-weight: bold;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .star-rating {
+      color: #00FF41;
+      font-size: 28px;
+      letter-spacing: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<!--
+  产品宣传视频模板 - RTX 4080 SUPER
+  尺寸: 1920x1080 (16:9 横屏)
+  时长: 15 秒
+  用途: 电商产品展示、科技产品宣传
+-->
+
+<div id="stage"
+     data-composition-id="product-promo-rtx"
+     data-width="1920"
+     data-height="1080">
+
+  <!-- ========== 第 0 层: 背景视频 ========== -->
+  <video
+    data-start="0"
+    data-duration="15"
+    data-track-index="0"
+    src="./assets/bg-video.mp4"
+    muted
+    playsinline
+    loop>
+  </video>
+
+  <!-- ========== 第 1 层: 顶部渐变边框 ========== -->
+  <div
+    data-start="0"
+    data-duration="15"
+    data-track-index="1"
+    style="position: absolute; top: 0; left: 0; right: 0; height: 80px;
+           background: linear-gradient(180deg, #00FF41 0%, transparent 100%);">
+  </div>
+
+  <!-- ========== 第 1 层: 底部渐变边框 ========== -->
+  <div
+    data-start="0"
+    data-duration="15"
+    data-track-index="1"
+    style="position: absolute; bottom: 0; left: 0; right: 0; height: 150px;
+           background: linear-gradient(0deg, #00FF41 0%, transparent 100%);">
+  </div>
+
+  <!-- ========== 第 2 层: GPU 产品图 ========== -->
+  <img
+    id="gpu-product"
+    data-start="0.5"
+    data-duration="14"
+    data-track-index="2"
+    src="./assets/gpu-image.png"
+    style="position: absolute; left: 50%; top: 50%;
+           transform: translate(-50%, -50%);
+           width: 900px; opacity: 0;"
+  />
+
+  <!-- ========== 第 3 层: Logo ========== -->
+  <img
+    id="logo"
+    data-start="0.3"
+    data-duration="14"
+    data-track-index="3"
+    src="./assets/logo.png"
+    style="position: absolute; left: 60px; top: 20px;
+           width: 180px; opacity: 0;"
+  />
+
+  <!-- ========== 第 4 层: 产品名称 ========== -->
+  <div
+    id="product-name"
+    data-start="2"
+    data-duration="3"
+    data-track-index="4"
+    style="position: absolute; left: 60px; top: 200px;
+           font-size: 72px; font-weight: 900; color: white;
+           text-shadow: 0 4px 20px rgba(0,0,0,0.5); opacity: 0;">
+    RTX 4080 SUPER
+  </div>
+
+  <!-- ========== 第 4 层: 规格参数 ========== -->
+  <div
+    id="specs"
+    data-start="3"
+    data-duration="10"
+    data-track-index="4"
+    style="position: absolute; left: 60px; top: 320px;
+           display: flex; flex-direction: column; gap: 15px;">
+
+    <!-- CUDA 核心 -->
+    <div class="spec-box" id="spec-1" style="opacity: 0; transform: translateX(-50px);">
+      <span style="color: #00FF41; font-weight: bold; font-size: 24px;">CUDA 核心</span>
+      <span style="color: white; font-size: 28px; margin-left: 20px;">10,240</span>
+    </div>
+
+    <!-- 显存 -->
+    <div class="spec-box" id="spec-2" style="opacity: 0; transform: translateX(-50px);">
+      <span style="color: #00FF41; font-weight: bold; font-size: 24px;">显存</span>
+      <span style="color: white; font-size: 28px; margin-left: 20px;">16GB GDDR6X</span>
+    </div>
+
+    <!-- 功耗 -->
+    <div class="spec-box" id="spec-3" style="opacity: 0; transform: translateX(-50px);">
+      <span style="color: #00FF41; font-weight: bold; font-size: 24px;">功耗</span>
+      <span style="color: white; font-size: 28px; margin-left: 20px;">320W</span>
+    </div>
+
+    <!-- 显存位宽 -->
+    <div class="spec-box" id="spec-4" style="opacity: 0; transform: translateX(-50px);">
+      <span style="color: #00FF41; font-weight: bold; font-size: 24px;">显存位宽</span>
+      <span style="color: white; font-size: 28px; margin-left: 20px;">256-bit</span>
+    </div>
+  </div>
+
+  <!-- ========== 第 5 层: 价格标签 ========== -->
+  <div
+    id="price"
+    data-start="6"
+    data-duration="5"
+    data-track-index="5"
+    style="position: absolute; right: 100px; bottom: 200px; opacity: 0;">
+
+    <div class="price-tag" style="font-size: 48px; padding: 15px 40px;">
+      ¥ 8,999
+    </div>
+
+    <div style="margin-top: 15px; text-align: center;">
+      <div class="star-rating">★★★★★</div>
+      <div style="color: #00FF41; font-size: 24px; margin-top: 5px;">4.9 分 (2.3万评价)</div>
+    </div>
+  </div>
+
+  <!-- ========== 第 99 层: 背景音乐 ========== -->
+  <audio
+    data-start="0"
+    data-duration="15"
+    data-track-index="99"
+    data-volume="0.3"
+    src="./assets/bgm.mp3">
+  </audio>
+
+</div>
+
+<!-- ========== GSAP 动画脚本 ========== -->
+<script>
+  // 产品宣传动画时间线
+  const tl = gsap.timeline();
+
+  // 1. GPU 产品图淡入 (从上方滑入)
+  tl.to('#gpu-product', {
+    duration: 1.2,
+    opacity: 1,
+    y: 0,
+    ease: 'power2.out'
+  })
+
+  // 2. Logo 出现
+  .to('#logo', {
+    duration: 0.6,
+    opacity: 1,
+    ease: 'power2.out'
+  }, '-=0.8')
+
+  // 3. 产品名称动画 (弹性放大)
+  .to('#product-name', {
+    duration: 0.8,
+    opacity: 1,
+    scale: 1,
+    ease: 'back.out(1.7)'
+  }, '-=0.5')
+
+  // 4. 规格参数依次出现 (从左滑入)
+  .to('#specs .spec-box', {
+    duration: 0.5,
+    opacity: 1,
+    x: 0,
+    stagger: 0.15,  // 每个元素延迟 0.15 秒
+    ease: 'power2.out'
+  }, '-=0.3')
+
+  // 5. 价格标签弹入
+  .to('#price', {
+    duration: 0.8,
+    opacity: 1,
+    scale: 1,
+    ease: 'back.out(1.7)'
+  }, '-=0.2');
+
+  // 6. 价格数字脉冲效果 (持续到视频结束)
+  gsap.to('#price .price-tag', {
+    duration: 1,
+    scale: 1.05,
+    repeat: -1,
+    yoyo: true,
+    ease: 'power1.inOut'
+  });
+</script>
+
+</body>
+</html>
